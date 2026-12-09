@@ -88,3 +88,29 @@ local lab environment.
 This is a demonstration application.
 It does not process real financial data
 or perform actual financial transactions.
+
+## STRIDE Threat Modeling Assessment
+
+A security threat modeling assessment was performed on the Flask-based Microfinance Demo Application using the STRIDE methodology.
+
+### Assessment Scope
+
+- Application architecture review
+- Identification of critical assets
+- STRIDE-based threat identification
+- Risk severity assessment
+- Existing security controls review
+- Recommended security mitigations
+
+### Deliverables
+
+| Deliverable | File |
+|---|---|
+| Threat Model Report | [threat-model.md](threat-model/threat-model.md) |
+| Final PDF Report | [threat_model.pdf](threat-model/threat_model.pdf) |
+| Threat Model Diagram (PNG) | [threat_model.png](threat-model/diagrams/threat_model.png) |
+| Editable Diagram (draw.io) | [threat_model.drawio](threat-model/diagrams/threat_model.drawio) |
+
+### Assessment Limitations
+
+This assessment was based on source-code review and documentation. No live penetration testing, production scanning, or system configuration changes were performed. Identified threats and recommended mitigations require further validation and implementation.
