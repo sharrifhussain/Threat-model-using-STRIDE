@@ -65,7 +65,7 @@ The application uses local JSON files instead of a database.
 
 **Description:** An attacker could repeatedly attempt different username and password combinations because login rate limiting and account lockout controls are not visible in the reviewed code.
 
-**Code Reference:** `app.py`, lines 80–94.
+**Code Reference:** [app.py, lines 80–94](https://github.com/sharrifhussain/Threat-model-using-STRIDE/blob/main/app.py#L80-L94).
 
 **Recommended Mitigation:**
 - Implement login rate limiting.
@@ -82,7 +82,7 @@ The application uses local JSON files instead of a database.
 
 **Description:** Borrower records are stored in a local JSON file. Unauthorized filesystem access could allow modification or deletion of borrower information.
 
-**Code Reference:** `app.py`, lines 19–22 and 30–32.
+**Code Reference:** [app.py, lines 19–22](https://github.com/sharrifhussain/Threat-model-using-STRIDE/blob/main/app.py#L19-L22) and [lines 30–32](https://github.com/sharrifhussain/Threat-model-using-STRIDE/blob/main/app.py#L30-L32).
 
 **Recommended Mitigation:**
 - Restrict filesystem permissions.
@@ -99,7 +99,7 @@ The application uses local JSON files instead of a database.
 
 **Description:** The reviewed application does not implement dedicated audit logging for authentication events or borrower record access. This could make it difficult to investigate suspicious activity.
 
-**Code Reference:** Throughout `app.py`.
+**Code Reference:** [app.py (complete source file)](https://github.com/sharrifhussain/Threat-model-using-STRIDE/blob/main/app.py).
 
 **Recommended Mitigation:**
 - Record successful and failed login attempts.
@@ -116,7 +116,7 @@ The application uses local JSON files instead of a database.
 
 **Description:** Any authenticated user can access the borrower list and individual borrower profiles. No borrower ownership checks or role-based access restrictions are visible.
 
-**Code Reference:** `app.py`, lines 107–150.
+**Code Reference:** [app.py, lines 107–150](https://github.com/sharrifhussain/Threat-model-using-STRIDE/blob/main/app.py#L107-L150).
 
 **Recommended Mitigation:**
 - Implement role-based access control.
@@ -133,7 +133,7 @@ The application uses local JSON files instead of a database.
 
 **Description:** The application contains a hardcoded fallback secret key. If the environment variable is not configured, the known demo secret is used to sign Flask session cookies. An attacker who knows the key may be able to forge session data.
 
-**Code Reference:** `app.py`, lines 14–17.
+**Code Reference:** [app.py, lines 14–17](https://github.com/sharrifhussain/Threat-model-using-STRIDE/blob/main/app.py#L14-L17).
 
 **Recommended Mitigation:**
 - Require a strong randomly generated secret key.
@@ -150,7 +150,7 @@ The application uses local JSON files instead of a database.
 
 **Description:** No request rate limiting or explicit request-size restrictions are visible in the reviewed application. Excessive requests could consume application resources.
 
-**Code Reference:** Registration and login routes, lines 50–104.
+**Code Reference:** [app.py, lines 50–104](https://github.com/sharrifhussain/Threat-model-using-STRIDE/blob/main/app.py#L50-L104).
 
 **Recommended Mitigation:**
 - Apply request rate limiting.
@@ -167,7 +167,7 @@ The application uses local JSON files instead of a database.
 
 **Description:** The application authenticates users but does not define separate roles or permissions. All authenticated users appear to receive the same borrower access.
 
-**Code Reference:** `app.py`, lines 107–150.
+**Code Reference:** [app.py, lines 107–150](https://github.com/sharrifhussain/Threat-model-using-STRIDE/blob/main/app.py#L107-L150).
 
 **Recommended Mitigation:**
 - Define appropriate user roles.
@@ -184,7 +184,7 @@ The application uses local JSON files instead of a database.
 
 **Description:** The reviewed registration and login forms do not show CSRF token protection. Cross-site requests could potentially trigger unwanted actions through an authenticated browser session.
 
-**Code Reference:** `app.py`, lines 50–104.
+**Code Reference:** [app.py, lines 50–104](https://github.com/sharrifhussain/Threat-model-using-STRIDE/blob/main/app.py#L50-L104).
 
 **Recommended Mitigation:**
 - Implement CSRF protection using Flask-WTF or an equivalent mechanism.
@@ -200,7 +200,7 @@ The application uses local JSON files instead of a database.
 
 **Description:** Borrower names are inserted directly into an HTML string using Python f-string interpolation. If untrusted content reaches the borrower name field, it may introduce executable HTML or JavaScript.
 
-**Code Reference:** `app.py`, lines 114–123.
+**Code Reference:** [app.py, lines 114–123](https://github.com/sharrifhussain/Threat-model-using-STRIDE/blob/main/app.py#L114-L123).
 
 **Recommended Mitigation:**
 - Use a template engine with automatic HTML escaping.
